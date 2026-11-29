@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Timetable</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div>
+                <h1>Study Timetable</h1>
+                <p>จัดการตารางเรียนของคุณ</p>
+            </div>
+
+            <div class="profile">STUDENT</div>
+
+        </header>
+
+
+        <!-- STUDENT PROFILE -->
+        <section class="profile-card">
+
+            <div class="profile-info">
+
+                <!-- PROFILE IMAGE -->
+                <div class="profile-image-wrapper">
+
+                    <img
+                        id="profileImage"
+                        src=""
+                        alt="Profile Image"
+                        class="profile-image"
+                        style="display: none;"
+                    >
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        ST
+                    </div>
+
+                    <label for="imageUpload" class="upload-image-btn">
+                        📷 เปลี่ยนรูป
+                    </label>
+
+                    <input
+                        type="file"
+                        id="imageUpload"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </div>
+
+                <!-- STUDENT INFORMATION -->
+                <div>
+
+                    <h2 id="displayName">ชื่อ-นามสกุล</h2>
+
+                    <p id="displayNickname">ชื่อเล่น: -</p>
+
+                    <p id="displayStudentId">รหัสนักเรียน: -</p>
+
+                    <p id="displayDepartment">แผนกวิชา: -</p>
+
+                    <p id="displayClass">ระดับชั้น: -</p>
+
+                </div>
+
+            </div>
+
+            <button
+                class="edit-profile-btn"
+                onclick="openProfile()">
+
+                ✎ แก้ไขข้อมูล
+
+            </button>
+
+        </section>
+
+
+        <!-- PROFILE MODAL -->
+        <div class="modal" id="profileModal">
+
+            <div class="modal-content">
+
+                <h2>แก้ไขข้อมูลนักเรียน</h2>
+
+                <form id="profileForm">
+
+                    <label>ชื่อจริง - นามสกุล</label>
+                    <input type="text" id="fullName" required>
+
+                    <label>ชื่อเล่น</label>
+                    <input type="text" id="nickname">
+
+                    <label>รหัสประจำตัวนักเรียน</label>
+                    <input type="text" id="studentId">
+
+                    <label>แผนกวิชา</label>
+                    <input type="text" id="department">
+
+                    <label>ระดับชั้น / ห้อง</label>
+                    <input type="text" id="studentClass">
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="save-btn">
+                            บันทึกข้อมูล
+                        </button>
+
+                        <button
+                            type="button"
+                            class="cancel-btn"
+                            onclick="closeProfile()">
+
+                            ยกเลิก
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <h2>My Weekly Schedule</h2>
+
+            <p>ตารางเรียนประจำสัปดาห์</p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <p>รายวิชาทั้งหมด</p>
+
+                <h2 id="subjectCount">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>วันเรียน</p>
+
+                <h2>5 วัน</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCHEDULE -->
+        <section class="schedule-section">
+
+            <div class="section-header">
+
+                <h2>ตารางเรียน</h2>
+
+                <button class="add-btn" onclick="openForm()">
+                    + เพิ่มรายวิชา
+                </button>
+
+            </div>
+
+            <div class="schedule-grid" id="scheduleGrid">
+
+                <!-- JavaScript จะแสดงตารางเรียนตรงนี้ -->
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECT MODAL -->
+        <div class="modal" id="subjectModal">
+
+            <div class="modal-content">
+
+                <h2 id="formTitle">เพิ่มรายวิชา</h2>
+
+                <form id="subjectForm">
+
+                    <input type="hidden" id="editId">
+
+                    <label>ชื่อวิชา</label>
+
+                    <input
+                        type="text"
+                        id="subjectName"
+                        placeholder="เช่น ภาษาอังกฤษ"
+                        required
+                    >
+
+                    <label>ชื่ออาจารย์</label>
+
+                    <input
+                        type="text"
+                        id="teacher"
+                        placeholder="ชื่ออาจารย์"
+                    >
+
+                    <label>ห้องเรียน</label>
+
+                    <input
+                        type="text"
+                        id="room"
+                        placeholder="เช่น 302"
+                    >
+
+                    <label>วันที่เรียน</label>
+
+                    <select id="day" required>
+
+                        <option value="จันทร์">วันจันทร์</option>
+                        <option value="อังคาร">วันอังคาร</option>
+                        <option value="พุธ">วันพุธ</option>
+                        <option value="พฤหัสบดี">วันพฤหัสบดี</option>
+                        <option value="ศุกร์">วันศุกร์</option>
+
+                    </select>
+
+                    <label>เวลาเริ่มเรียน</label>
+
+                    <input
+                        type="time"
+                        id="startTime"
+                        required
+                    >
+
+                    <label>เวลาเลิกเรียน</label>
+
+                    <input
+                        type="time"
+                        id="endTime"
+                        required
+                    >
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="save-btn">
+                            บันทึก
+                        </button>
+
+                        <button
+                            type="button"
+                            class="cancel-btn"
+                            onclick="closeForm()">
+
+                            ยกเลิก
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
